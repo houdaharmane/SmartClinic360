@@ -1,0 +1,160 @@
+
+{% extends "secretaire/base.html" %}
+
+{% block title %}Dashboard | SmartClinic360{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <span class="eyebrow">ESPACE SECRÉTAIRE</span>
+        <h1>Bonjour, bienvenue !</h1>
+        <p>Organisez votre journée en toute simplicité.</p>
+    </div>
+
+    <div class="date-pill">
+        <i data-lucide="calendar-days"></i>
+        {{ date_jour }}
+    </div>
+
+</div>
+
+<!-- Cartes statistiques -->
+
+<div class="stats-grid">
+
+    <article class="stat-card">
+        <div class="stat-icon blue">
+            <i data-lucide="calendar-check"></i>
+        </div>
+        <p>Rendez-vous du jour</p>
+        <h2>{{ rdv_jour }}</h2>
+        <small>Planning quotidien</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon orange">
+            <i data-lucide="clipboard-list"></i>
+        </div>
+        <p>Demandes en attente</p>
+        <h2>{{ demandes_attente }}</h2>
+        <small>Demandes à traiter</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon green">
+            <i data-lucide="users"></i>
+        </div>
+        <p>Patients en attente</p>
+        <h2>{{ patients_arrives }}</h2>
+        <small>Salle d'attente</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon purple">
+            <i data-lucide="circle-check"></i>
+        </div>
+        <p>Consultations terminées</p>
+        <h2>{{ consultations_jour }}</h2>
+        <small>Aujourd'hui</small>
+    </article>
+
+</div>
+
+<!-- Planning et actions rapides -->
+
+<div class="dashboard-grid">
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Planning du jour</h3>
+                <p>Suivez les rendez-vous de la clinique.</p>
+            </div>
+
+            <button class="secondary-button" disabled>
+                <i data-lucide="calendar"></i>
+                Calendrier
+            </button>
+        </div>
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i data-lucide="calendar-clock"></i>
+            </div>
+
+            <h4>Votre planning quotidien</h4>
+            <p>Le planning détaillé sera bientôt disponible.</p>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Actions rapides</h3>
+                <p>Gagnez du temps au quotidien.</p>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+
+            <button class="action-item" disabled>
+                <span class="stat-icon blue">
+                    <i data-lucide="calendar-plus"></i>
+                </span>
+                <span>Nouveau rendez-vous</span>
+                <i data-lucide="chevron-right"></i>
+            </button>
+
+            <button class="action-item" disabled>
+                <span class="stat-icon orange">
+                    <i data-lucide="clipboard-check"></i>
+                </span>
+                <span>Traiter les demandes</span>
+                <i data-lucide="chevron-right"></i>
+            </button>
+
+            <button class="action-item" disabled>
+                <span class="stat-icon green">
+                    <i data-lucide="user-check"></i>
+                </span>
+                <span>Enregistrer une arrivée</span>
+                <i data-lucide="chevron-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- Dernières demandes -->
+
+<section class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Dernières demandes reçues</h3>
+            <p>Suivez les nouvelles demandes des patients.</p>
+        </div>
+
+        <button class="secondary-button" disabled>
+            Voir tout
+            <i data-lucide="arrow-up-right"></i>
+        </button>
+    </div>
+
+    <div class="empty-state compact">
+        <i data-lucide="inbox"></i>
+        <p>Le détail des demandes sera bientôt disponible.</p>
+    </div>
+
+</section>
+
+{% endblock %}
