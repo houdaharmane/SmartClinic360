@@ -12,7 +12,8 @@ from constants import (
     CRENEAU_RESERVE,
     DEMANDE_CONFIRMEE,
     RDV_CONFIRME,
-    RDV_ANNULE
+    RDV_ANNULE,
+    PRIORITES
 )
 
 
@@ -53,11 +54,13 @@ patients = list(db.patients.aggregate([
     }
 ]))
 
+
 secretaire = db.utilisateurs.find_one({
     "role": "secretaire",
     "actif": True,
     "email": "secretaire1@smartclinic.ma"
 })
+
 
 if not patients or not secretaire:
     raise RuntimeError(
@@ -185,15 +188,21 @@ creneaux = list(db.creneaux.find({
 }))
 
 
-# Convertir une date MongoDB
-# vers le fuseau horaire marocain
+# Convertir une date MongoDB vers UTC
 
-def date_locale(date):
+def date_utc(date):
 
     if date.tzinfo is None:
         date = date.replace(tzinfo=timezone.utc)
 
-    return date.astimezone(FUSEAU_MAROC)
+    return date.astimezone(timezone.utc)
+
+
+# Convertir une date vers le fuseau marocain
+
+def date_locale(date):
+
+    return date_utc(date).astimezone(FUSEAU_MAROC)
 
 
 # ==========================================
@@ -339,16 +348,25 @@ def creer_rdv_test(creneau):
             if resultat.modified_count != 1:
                 return False
 
-            # Créer la demande
+            # ==================================
+            # NOUVEAU : ATTRIBUTION DE LA PRIORITE
+            # ==================================
+
+            priorite = random.choice(PRIORITES)
+
+            # Créer la demande avec sa priorité
+            # La deadline est calculée automatiquement
 
             demande = creer_demande(
                 patient_disponible["_id"],
                 medecin["_id"],
                 creneau["_id"],
-                "Consultation de test"
+                "Consultation de test",
+                priorite=priorite
             )
 
             demande["statut"] = DEMANDE_CONFIRMEE
+
             demande["traitee_par"] = secretaire["_id"]
 
             demande["date_traitement"] = datetime.now(
@@ -357,12 +375,16 @@ def creer_rdv_test(creneau):
 
             demande["donnee_test"] = True
 
+            # Enregistrer la demande dans MongoDB
+
             demande_id = db.demandes.insert_one(
                 demande,
                 session=session
             ).inserted_id
 
-            # Créer le rendez-vous
+            # ==================================
+            # CREATION DU RENDEZ-VOUS
+            # ==================================
 
             rdv = creer_rendez_vous(
                 demande_id,
@@ -371,16 +393,26 @@ def creer_rdv_test(creneau):
                 creneau["_id"],
                 medecin_nom,
                 specialite["nom"],
-                creneau["date_debut"],
-                creneau["date_fin"]
+                date_utc(creneau["date_debut"]),
+                date_utc(creneau["date_fin"]),
+
+                # Récupérer la priorité de la demande
+                priorite=demande["priorite"],
+
+                # Récupérer la deadline de la demande
+                deadline=demande["deadline"]
             )
 
             rdv["donnee_test"] = True
+
+            # Enregistrer le rendez-vous dans MongoDB
 
             db.rendez_vous.insert_one(
                 rdv,
                 session=session
             )
+
+    # Afficher les informations du rendez-vous
 
     print(
         f"RDV créé : "
@@ -388,6 +420,22 @@ def creer_rdv_test(creneau):
         f" | {medecin_nom}"
         f" | {specialite['nom']}"
     )
+
+    print(
+        f"Priorité : {rdv['priorite']}"
+    )
+
+    print(
+        f"Deadline : "
+        f"{date_locale(rdv['deadline']).strftime('%d/%m/%Y %H:%M')}"
+    )
+
+    print(
+        f"Deadline respectée : "
+        f"{rdv['deadline_respectee']}"
+    )
+
+    print("--------------------------------")
 
     return True
 
@@ -471,3 +519,45 @@ if compteur < NOMBRE_RDV:
         "Attention : nombre de créneaux "
         "disponibles insuffisant."
     )
+
+
+# ==========================================
+# 9. STATISTIQUES DES PRIORITES
+# ==========================================
+
+print("\n===== REPARTITION DES PRIORITES =====")
+
+for priorite in PRIORITES:
+
+    total = db.rendez_vous.count_documents({
+        "donnee_test": True,
+        "statut": RDV_CONFIRME,
+        "priorite": priorite
+    })
+
+    print(f"{priorite} : {total}")
+
+
+# ==========================================
+# 10. STATISTIQUES DES DEADLINES
+# ==========================================
+
+respectees = db.rendez_vous.count_documents({
+    "donnee_test": True,
+    "statut": RDV_CONFIRME,
+    "deadline_respectee": True
+})
+
+non_respectees = db.rendez_vous.count_documents({
+    "donnee_test": True,
+    "statut": RDV_CONFIRME,
+    "deadline_respectee": False
+})
+
+print("\n===== STATISTIQUES DES DEADLINES =====")
+
+print(f"Deadlines respectées : {respectees}")
+
+print(f"Deadlines non respectées : {non_respectees}")
+
+print("======================================")

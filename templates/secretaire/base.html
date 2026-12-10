@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}SmartClinic360{% endblock %}
+    </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/secretaire.css') }}">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    {% block styles %}{% endblock %}
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Barre de navigation -->
+
+        <header class="navbar">
+
+            <a class="brand"
+               href="{{ url_for('secretaire.dashboard') }}">
+
+                <div class="brand-icon">
+                    <i data-lucide="heart-pulse"></i>
+                </div>
+
+                <span>
+                    SmartClinic<span class="brand-blue">360</span>
+                </span>
+
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="{{ url_for('secretaire.dashboard') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'secretaire.dashboard' else '' }}">
+                    Dashboard
+                </a>
+
+                <span class="nav-link disabled">
+                    Demandes
+                </span>
+
+                <a href="{{ url_for('secretaire.rendez_vous') }}"
+                   class="nav-link {{ 'active' if request.endpoint == 'secretaire.rendez_vous' else '' }}">
+                    Rendez-vous
+                </a>
+
+                <span class="nav-link disabled">
+                    Salle d'attente
+                </span>
+
+            </nav>
+
+            <!-- Actions de navigation -->
+
+            <div class="nav-actions">
+
+                <button class="icon-button"
+                        disabled
+                        aria-label="Paramètres">
+
+                    <i data-lucide="settings"></i>
+
+                </button>
+
+                <button class="icon-button"
+                        disabled
+                        aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </button>
+
+                <div class="profile-avatar">
+                    S
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Contenu de chaque page -->
+
+        <main class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript commun -->
+
+    <script src="{{ url_for('static', filename='js/secretaire.js') }}"></script>
+
+    <!-- JavaScript spécifique à chaque page -->
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+
+</html>

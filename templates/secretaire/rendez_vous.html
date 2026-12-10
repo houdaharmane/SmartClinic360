@@ -1,0 +1,354 @@
+
+{% extends "secretaire/base.html" %}
+
+{% block title %}
+Rendez-vous | SmartClinic360
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ======================================
+     EN-TETE DE LA PAGE
+     ====================================== -->
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="eyebrow">
+            GESTION DU PLANNING
+        </span>
+
+        <h1>Rendez-vous</h1>
+
+        <p>Organisez le planning de votre clinique.</p>
+
+    </div>
+
+    <button class="primary-button" disabled>
+
+        <i data-lucide="plus"></i>
+
+        Nouveau rendez-vous
+
+    </button>
+
+</div>
+
+
+<!-- ======================================
+     BARRE DE FILTRES
+     ====================================== -->
+
+<div class="calendar-toolbar">
+
+    <!-- Filtre par médecin -->
+
+    <div class="filter-item">
+
+        <i data-lucide="stethoscope"></i>
+
+        <select id="filter-medecin"
+                aria-label="Filtrer par médecin">
+
+            <option value="">
+                Tous les médecins
+            </option>
+
+            {% for medecin in medecins %}
+
+            <option value="{{ medecin._id }}">
+
+                Dr. {{ medecin.prenom }} {{ medecin.nom }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- Filtre par spécialité -->
+
+    <div class="filter-item">
+
+        <i data-lucide="layers"></i>
+
+        <select id="filter-specialite"
+                aria-label="Filtrer par spécialité">
+
+            <option value="">
+                Toutes les spécialités
+            </option>
+
+            {% for specialite in specialites %}
+
+            <option value="{{ specialite.nom }}">
+
+                {{ specialite.nom }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- Filtre par statut -->
+
+    <div class="filter-item">
+
+        <i data-lucide="list-filter"></i>
+
+        <select id="filter-statut"
+                aria-label="Filtrer par statut">
+
+            <option value="">
+                Tous les statuts
+            </option>
+
+            <option value="CONFIRME">
+                Confirmé
+            </option>
+
+            <option value="ARRIVE">
+                Arrivé
+            </option>
+
+            <option value="EN_CONSULTATION">
+                En consultation
+            </option>
+
+            <option value="TERMINE">
+                Terminé
+            </option>
+
+            <option value="ANNULE">
+                Annulé
+            </option>
+
+            <option value="ABSENT">
+                Absent
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- Réinitialiser les filtres -->
+
+    <button type="button"
+            class="reset-button"
+            id="reset-filters"
+            title="Réinitialiser les filtres"
+            aria-label="Réinitialiser les filtres">
+
+        <i data-lucide="rotate-ccw"></i>
+
+    </button>
+
+
+    <!-- Recherche d'un patient -->
+
+    <div class="calendar-search">
+
+        <i data-lucide="search"></i>
+
+        <input type="search"
+               id="filter-search"
+               aria-label="Rechercher un patient"
+               placeholder="Rechercher un patient...">
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     ESPACE CALENDRIER
+     ====================================== -->
+
+<div class="calendar-layout">
+
+    <!-- Partie gauche -->
+
+    <aside class="calendar-sidebar">
+
+        <!-- Mini-calendrier -->
+
+        <section class="panel mini-calendar-panel">
+
+            <h3>Calendrier</h3>
+
+            <div id="mini-calendar"></div>
+
+        </section>
+
+
+        <!-- Liste des médecins -->
+
+        <section class="panel doctors-panel">
+
+            <div class="doctors-heading">
+
+                <h3>Médecins</h3>
+
+                <span>{{ medecins | length }}</span>
+
+            </div>
+
+            <div class="doctor-list">
+
+                {% for medecin in medecins %}
+
+                <div class="doctor-item"
+                     data-medecin-id="{{ medecin._id }}">
+
+                    <div class="doctor-avatar">
+
+                        {{ medecin.prenom[0] }}
+                        {{ medecin.nom[0] }}
+
+                    </div>
+
+                    <div class="doctor-info">
+
+                        <h4>
+
+                            Dr. {{ medecin.prenom }}
+                            {{ medecin.nom }}
+
+                        </h4>
+
+                        <p>{{ medecin.specialite }}</p>
+
+                        <small>{{ medecin.bureau }}</small>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <p>Aucun médecin disponible.</p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Bouton Voir tous les médecins -->
+
+            {% if medecins | length > 3 %}
+
+            <button type="button"
+                    class="see-all-button"
+                    id="see-all-doctors"
+                    aria-expanded="false">
+
+                Voir tous les médecins
+
+            </button>
+
+            {% endif %}
+
+        </section>
+
+    </aside>
+
+
+    <!-- Partie droite : calendrier principal -->
+
+    <section class="panel calendar-panel">
+
+        <div id="calendar"></div>
+
+    </section>
+
+</div>
+
+
+<!-- ======================================
+     FENETRE DES DETAILS DES RENDEZ-VOUS
+     ====================================== -->
+
+<dialog id="rdv-modal"
+        class="rdv-modal"
+        aria-labelledby="rdv-modal-title">
+
+    <div class="rdv-modal-header">
+
+        <div>
+
+            <span class="eyebrow">
+                PLANNING DE LA CLINIQUE
+            </span>
+
+            <h2 id="rdv-modal-title">
+
+                Rendez-vous
+
+            </h2>
+
+            <p id="rdv-modal-date"></p>
+
+        </div>
+
+        <!-- Bouton de fermeture -->
+
+        <button type="button"
+                id="close-rdv-modal"
+                class="modal-close"
+                aria-label="Fermer">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- Les rendez-vous seront ajoutés
+         automatiquement par JavaScript -->
+
+    <div id="rdv-modal-list"
+         class="rdv-modal-list">
+
+    </div>
+<div class="rdv-modal-footer">
+
+    <span id="rdv-total"></span>
+
+    <button type="button"
+            class="primary-button"
+            onclick="document.getElementById('rdv-modal').close()">
+
+        Fermer
+
+    </button>
+
+</div>
+</dialog>
+
+{% endblock %}
+
+
+<!-- ======================================
+     BIBLIOTHEQUES JAVASCRIPT
+     ====================================== -->
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales-all.global.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/calendrier.js') }}"></script>
+
+{% endblock %}
