@@ -1,0 +1,453 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="add-user-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <a href="{{ url_for('admin.utilisateurs') }}" class="back-link">
+            <i data-lucide="arrow-left"></i>
+            Retour aux utilisateurs
+        </a>
+
+        <h1>Ajouter un utilisateur</h1>
+        <p>Ajoutez un nouveau membre à votre espace SmartClinic360.</p>
+
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+
+        <div class="card-header">
+
+            <div class="card-icon">
+                <i data-lucide="user-plus"></i>
+            </div>
+
+            <div>
+                <h2>Informations du compte</h2>
+                <p>Renseignez les informations du nouvel utilisateur.</p>
+            </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ERROR MESSAGE -->
+        {% if erreur %}
+        <div class="error-message">
+            <i data-lucide="alert-circle"></i>
+            {{ erreur }}
+        </div>
+        {% endif %}
+
+        <!-- FORM -->
+        <form method="POST"
+              action="{{ url_for('admin.ajouter_utilisateur') }}">
+
+            <div class="form-grid">
+
+                <!-- PRENOM -->
+                <div class="form-group">
+                    <label for="prenom">
+                        Prénom <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="prenom"
+                        name="prenom"
+                        placeholder="Ex : Ahmed"
+                        required
+                    >
+                </div>
+
+                <!-- NOM -->
+                <div class="form-group">
+                    <label for="nom">
+                        Nom <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nom"
+                        name="nom"
+                        placeholder="Ex : Alami"
+                        required
+                    >
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label for="email">
+                        Adresse email <span>*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="exemple@email.com"
+                        required
+                    >
+                </div>
+
+                <!-- TELEPHONE -->
+                <div class="form-group">
+                    <label for="telephone">
+                        Téléphone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telephone"
+                        name="telephone"
+                        placeholder="06XXXXXXXX"
+                    >
+                </div>
+
+                <!-- ROLE -->
+                <div class="form-group">
+                    <label for="role">
+                        Rôle <span>*</span>
+                    </label>
+
+                    <select id="role" name="role" required>
+                        <option value="">Choisir un rôle</option>
+                        <option value="patient">Patient</option>
+                        <option value="medecin">Médecin</option>
+                        <option value="secretaire">Secrétaire</option>
+                        <option value="admin">Administrateur</option>
+                    </select>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+                    <label for="password">
+                        Mot de passe <span>*</span>
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 8 caractères"
+                        minlength="8"
+                        required
+                    >
+
+                    <small>Minimum 8 caractères.</small>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="divider footer-divider"></div>
+
+            <div class="form-footer">
+
+                <a href="{{ url_for('admin.utilisateurs') }}"
+                   class="cancel-btn">
+                    Annuler
+                </a>
+
+                <button type="submit" class="submit-btn">
+                    <i data-lucide="plus"></i>
+                    Ajouter l'utilisateur
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="page-footer">
+        SmartClinic360 · Administration
+    </div>
+
+</div>
+
+<style>
+
+/* GENERAL */
+.add-user-page {
+    min-height: 100vh;
+    padding: 22px 30px;
+    background: #F5F7FA;
+    color: #172B4D;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.page-header {
+    max-width: 850px;
+    margin: 0 auto 18px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.page-header h1 {
+    margin: 0 0 5px;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.page-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+}
+
+/* FORM CARD */
+.form-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 22px 25px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF3;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(23,43,77,.035);
+}
+
+/* CARD HEADER */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #EFF6FF;
+    color: #2563EB;
+}
+
+.card-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.card-header h2 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.card-header p {
+    margin: 0;
+    color: #8793A5;
+    font-size: 11px;
+}
+
+/* DIVIDER */
+.divider {
+    height: 1px;
+    margin: 17px 0;
+    background: #EDF0F4;
+}
+
+/* FORM GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 22px;
+}
+
+/* INPUTS */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    color: #26364F;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group label span {
+    color: #DC4C4C;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #DCE3EC;
+    border-radius: 6px;
+    outline: none;
+    background: #FFFFFF;
+    color: #172B4D;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.form-group input::placeholder {
+    color: #A0AABA;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.08);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group small {
+    color: #929EAE;
+    font-size: 10px;
+}
+
+/* BUTTONS */
+.footer-divider {
+    margin: 20px 0 15px;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.cancel-btn,
+.submit-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.cancel-btn {
+    color: #526176;
+    background: #FFFFFF;
+    border: 1px solid #DCE3EC;
+}
+
+.cancel-btn:hover {
+    background: #F8FAFC;
+}
+
+.submit-btn {
+    color: #FFFFFF;
+    background: #2563EB;
+    border: 1px solid #2563EB;
+}
+
+.submit-btn:hover {
+    background: #1D4ED8;
+}
+
+.submit-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ERROR */
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #FECACA;
+    border-radius: 6px;
+    background: #FEF2F2;
+    color: #B91C1C;
+    font-size: 12px;
+}
+
+.error-message svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* PAGE FOOTER */
+.page-footer {
+    max-width: 850px;
+    margin: 17px auto 0;
+    text-align: center;
+    color: #A0AABA;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+
+    .add-user-page {
+        padding: 18px 12px;
+    }
+
+    .form-card {
+        padding: 18px 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .form-footer {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-btn,
+    .submit-btn {
+        width: 100%;
+    }
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+    }
+});
+</script>
+
+{% endblock %}

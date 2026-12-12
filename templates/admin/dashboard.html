@@ -1,0 +1,486 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-page">
+
+    <!-- NAVBAR -->
+    <nav class="topbar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">
+                <i data-lucide="heart-pulse"></i>
+            </span>
+            <span>SmartClinic<span class="brand-blue">360</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#" class="nav-link active">Dashboard</a>
+            <a href="#" class="nav-link">Utilisateurs</a>
+            <a href="#" class="nav-link">Services</a>
+            <a href="#" class="nav-link">Planning</a>
+            <a href="#" class="nav-link">Rapports</a>
+        </div>
+
+        <div class="top-actions">
+
+            <button class="icon-button" aria-label="Paramètres">
+                <i data-lucide="settings"></i>
+            </button>
+
+            <button class="icon-button notification-button" aria-label="Notifications">
+                <i data-lucide="bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+            <div class="avatar admin-avatar">A</div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+    <header class="page-heading">
+
+        <div>
+            <h1>Espace Administrateur</h1>
+            <p>Gestion globale de la clinique</p>
+        </div>
+
+        <button class="primary-button" id="addUserBtn">
+            <i data-lucide="plus"></i>
+            Ajouter un utilisateur
+        </button>
+
+    </header>
+
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+
+        <div class="toolbar-left">
+
+            <button class="soft-button" id="filterBtn">
+                <i data-lucide="list-filter"></i>
+                Filtrer
+            </button>
+
+            <select class="soft-button period-select" id="periodSelect">
+                <option value="month">Mensuel</option>
+                <option value="week">Hebdomadaire</option>
+                <option value="year">Annuel</option>
+            </select>
+
+            <button class="soft-button" id="exportBtn">
+                <i data-lucide="download"></i>
+                Exporter
+            </button>
+
+        </div>
+
+        <div class="toolbar-right">
+
+            <button class="round-button" id="searchBtn" aria-label="Recherche">
+                <i data-lucide="search"></i>
+            </button>
+
+            <button class="soft-button" id="supportBtn">
+                <i data-lucide="message-circle-question"></i>
+                Support
+            </button>
+
+            <button class="soft-button" id="layoutBtn">
+                <i data-lucide="panels-top-left"></i>
+                Disposition
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+        <!-- PATIENTS -->
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="users-round"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Patients</span>
+                <strong data-count="{{ total_patients }}">
+                    {{ total_patients }}
+                </strong>
+            </div>
+
+            <span class="growth">
+                <i data-lucide="users"></i>
+                Total
+            </span>
+
+        </article>
+
+
+        <!-- MEDECINS -->
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="user-round"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Médecins</span>
+                <strong data-count="{{ total_medecins }}">
+                    {{ total_medecins }}
+                </strong>
+            </div>
+
+            <span class="growth">
+                <i data-lucide="user-check"></i>
+                Total
+            </span>
+
+        </article>
+
+
+        <!-- RENDEZ-VOUS -->
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="calendar-days"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Rendez-vous</span>
+                <strong data-count="{{ total_rendez_vous }}">
+                    {{ total_rendez_vous }}
+                </strong>
+            </div>
+
+            <span class="growth">
+                <i data-lucide="calendar-check"></i>
+                Total
+            </span>
+
+        </article>
+
+
+        <!-- SPECIALITES -->
+        <article class="stat-card">
+
+            <div class="stat-icon">
+                <i data-lucide="layers"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Services</span>
+                <strong data-count="{{ total_specialites }}">
+                    {{ total_specialites }}
+                </strong>
+            </div>
+
+            <span class="growth">
+                <i data-lucide="stethoscope"></i>
+                Total
+            </span>
+
+        </article>
+
+    </section>
+
+
+    <!-- CHARTS -->
+    <section class="charts-grid">
+
+        <!-- APPOINTMENTS CHART -->
+        <article class="panel chart-panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    <i data-lucide="chart-no-axes-column-increasing"></i>
+                    Évolution des rendez-vous
+                </h2>
+
+                <span class="chart-period">
+                    Mensuel
+                    <i data-lucide="chevron-down"></i>
+                </span>
+
+            </div>
+
+            <div class="chart-wrap">
+                <canvas id="appointmentsChart"></canvas>
+            </div>
+
+        </article>
+
+
+        <!-- SERVICES CHART -->
+        <article class="panel chart-panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    <i data-lucide="chart-pie"></i>
+                    Rendez-vous par service
+                </h2>
+
+            </div>
+
+            <div class="services-chart-content">
+
+                <div class="donut-wrap">
+
+                    <canvas id="servicesChart"></canvas>
+
+                    <div class="donut-center">
+                        <strong>{{ total_rendez_vous }}</strong>
+                        <span>Total</span>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-legend">
+
+                    {% for service in services_labels %}
+
+                    <div class="legend-item">
+
+                        <span class="legend-dot dot-{{ loop.index }}"></span>
+
+                        <span>{{ service }}</span>
+
+                        <strong>
+                            {% if total_rendez_vous > 0 %}
+                                {{ ((services_data[loop.index0] / total_rendez_vous) * 100) | round | int }}%
+                            {% else %}
+                                0%
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    {% else %}
+
+                    <p>Aucune donnée disponible</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- BOTTOM SECTION -->
+    <section class="bottom-grid">
+
+
+        <!-- USERS TABLE -->
+        <article class="panel users-panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    <i data-lucide="users-round"></i>
+                    Derniers utilisateurs ajoutés
+                </h2>
+
+                <a href="#" class="see-all">
+                    Voir tout
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="users-table" id="usersTable">
+
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Rôle</th>
+                            <th>Date d'ajout</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="usersTableBody">
+
+                        {% for utilisateur in derniers_utilisateurs %}
+
+                        <tr>
+
+                            <td>
+                                <div class="user-cell">
+
+                                    <div class="person-avatar">
+                                        {{ utilisateur.prenom[:1] }}{{ utilisateur.nom[:1] }}
+                                    </div>
+
+                                    <span>
+                                        {{ utilisateur.prenom }}
+                                        {{ utilisateur.nom }}
+                                    </span>
+
+                                </div>
+                            </td>
+
+
+                            <td>
+
+                                {% if utilisateur.role == "medecin" %}
+
+                                    <span class="role-badge doctor">
+                                        Médecin
+                                    </span>
+
+                                {% elif utilisateur.role == "secretaire" %}
+
+                                    <span class="role-badge secretary">
+                                        Secrétaire
+                                    </span>
+
+                                {% elif utilisateur.role == "patient" %}
+
+                                    <span class="role-badge patient">
+                                        Patient
+                                    </span>
+
+                                {% elif utilisateur.role == "admin" %}
+
+                                    <span class="role-badge">
+                                        Administrateur
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="role-badge">
+                                        {{ utilisateur.role }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+                                {{ utilisateur.date_affichage }}
+                            </td>
+
+
+                            <td>
+
+                                {% if utilisateur.actif %}
+
+                                    <span class="status-badge">
+                                        Actif
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge">
+                                        Inactif
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding:25px;">
+                                Aucun utilisateur pour le moment
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- RECENT ACTIVITIES -->
+        <article class="panel activities-panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    <i data-lucide="clock"></i>
+                    Activités récentes
+                </h2>
+
+            </div>
+
+
+            <div class="activity-list">
+
+                {% for activite in activites %}
+
+                <div class="activity-item">
+
+                    <span class="activity-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </span>
+
+                    <p>
+                        {{ activite.titre }}
+                        <strong>{{ activite.description }}</strong>
+                    </p>
+
+                    <time>
+                        {{ activite.date }}
+                    </time>
+
+                </div>
+
+                {% else %}
+
+                <p>
+                    Aucune activité récente.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </article>
+
+    </section>
+
+</div>
+
+
+<!-- DATA FROM FLASK / MONGODB -->
+<script>
+    window.dashboardData = {
+        moisLabels: {{ mois_labels | tojson }},
+        rendezVousParMois: {{ rendez_vous_par_mois | tojson }},
+        servicesLabels: {{ services_labels | tojson }},
+        servicesData: {{ services_data | tojson }},
+        totalRendezVous: {{ total_rendez_vous | tojson }}
+    };
+</script>
+
+{% endblock %}
