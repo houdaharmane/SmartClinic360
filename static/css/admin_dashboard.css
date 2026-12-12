@@ -1,41 +1,31 @@
 
 /* ==========================================
    SMARTCLINIC360
-   ADMIN DASHBOARD - CLEAN VERSION
-   Official Color Palette
+   TABLEAU DE BORD ADMINISTRATEUR
+   Feuille de style optimisée
 ========================================== */
 
-/* GOOGLE FONT */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-
-/* ==========================================
-   1. VARIABLES
-========================================== */
-
+/* 1. VARIABLES */
 :root {
-    --blue: #2563EB;
-    --blue-dark: #2563EB;
-    --blue-light: #EFF5FF;
+    --primary: #2563EB;
+    --primary-dark: #1D4ED8;
+    --primary-light: #EFF5FF;
 
-    --text: #172B4D;
-    --muted: #64748B;
+    --text-main: #172B4D;
+    --text-muted: #64748B;
 
-    --background: #F5F7FA;
-    --white: #FFFFFF;
-
+    --page-bg: #F5F7FA;
+    --card-bg: #FFFFFF;
     --border: #E5EAF1;
 
-    --green: #15803D;
-    --green-bg: #E8F7EF;
+    --success: #15803D;
+    --success-bg: #E8F7EF;
 
     --shadow: 0 3px 12px rgba(23, 43, 77, 0.06);
 }
 
-
-/* ==========================================
-   2. GLOBAL
-========================================== */
+/* 2. BASE */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
     margin: 0;
@@ -48,10 +38,10 @@ html {
 }
 
 body {
-    font-family: 'Inter', Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
     min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text-main);
 }
 
 button,
@@ -65,246 +55,218 @@ button {
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
 .admin-page {
     width: min(1440px, 100%);
     margin: auto;
-    padding: 30px 4% 45px;
-    background: var(--background);
-    color: var(--text);
+    padding: 28px 3.6% 40px;
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-size: 13px;
 }
 
-
-/* ==========================================
-   3. NAVBAR
-========================================== */
-
+/* 3. BARRE DE NAVIGATION */
 .topbar {
-    min-height: 80px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 12px 26px;
-
+    min-height: 76px;
+    padding: 10px 25px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 14px;
 
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 27px;
     box-shadow: var(--shadow);
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text);
+    gap: 10px;
     white-space: nowrap;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
 }
 
 .brand-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
-
-    background: var(--blue);
-    color: var(--white);
-
+    width: 43px;
+    height: 43px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: var(--primary);
+    color: #FFFFFF;
 }
 
 .brand-icon svg {
     width: 27px;
     height: 27px;
-    stroke: var(--white);
+    stroke: #FFFFFF;
+    stroke-width: 2;
 }
 
 .brand-blue {
-    color: var(--blue);
+    color: var(--primary);
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
 }
 
 .nav-link {
     padding: 12px 17px;
     border-radius: 25px;
-
-    font-size: 14px;
+    color: var(--text-main);
+    font-size: 13px;
     font-weight: 600;
-    color: var(--text);
-}
-
-.nav-link.active {
-    background: var(--blue);
-    color: var(--white);
 }
 
 .nav-link:hover {
-    background: var(--blue-light);
-    color: var(--blue);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: #FFFFFF;
 }
 
 .nav-link.active:hover {
-    background: var(--blue-dark);
-    color: var(--white);
+    background: var(--primary-dark);
+    color: #FFFFFF;
 }
 
 .top-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+}
+
+.icon-button,
+.round-button,
+.avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
 }
 
 .icon-button,
 .round-button {
-    width: 44px;
-    height: 44px;
-
+    position: relative;
     border: 1px solid var(--border);
-    background: var(--white);
-    border-radius: 50%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    color: var(--text);
+    background: var(--card-bg);
+    color: var(--text-main);
 }
 
 .icon-button:hover,
 .round-button:hover {
-    background: var(--blue-light);
-    color: var(--blue);
-}
-
-.notification-button {
-    position: relative;
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .notification-dot {
     position: absolute;
+    top: 6px;
+    right: 7px;
     width: 9px;
     height: 9px;
-
+    border: 2px solid #FFFFFF;
     border-radius: 50%;
-    background: var(--blue);
-
-    right: 7px;
-    top: 6px;
-
-    border: 2px solid var(--white);
+    background: var(--primary);
 }
 
 .avatar {
-    width: 44px;
-    height: 44px;
-
-    border-radius: 50%;
-    background: var(--blue-light);
-    color: var(--blue);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+    background: var(--primary-light);
+    color: var(--primary);
     font-size: 18px;
     font-weight: 700;
 }
 
-
-/* ==========================================
-   4. PAGE HEADER
-========================================== */
-
+/* 4. EN-TÊTE DE PAGE */
 .page-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-
-    margin: 28px 10px 22px;
+    margin: 24px 10px 19px;
 }
 
 .page-heading h1 {
-    font-size: clamp(25px, 3vw, 34px);
-    color: var(--text);
+    margin-bottom: 4px;
+    color: var(--primary);
+    font-size: 30px;
+    line-height: 1.25;
     font-weight: 800;
-    margin-bottom: 7px;
 }
 
 .page-heading p {
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 15px;
     font-weight: 500;
 }
 
-
-/* ==========================================
-   5. BUTTONS
-========================================== */
-
+/* 5. BOUTONS */
 .primary-button,
 .soft-button {
     min-height: 46px;
-    border-radius: 12px;
-
-    padding: 0 19px;
-
+    padding: 0 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-
-    font-size: 14px;
+    gap: 8px;
+    border-radius: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .primary-button {
-    background: var(--blue);
-    color: var(--white);
-    border: 1px solid var(--blue);
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #FFFFFF;
 }
 
 .primary-button:hover {
-    background: var(--blue-dark);
-    border-color: var(--blue-dark);
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
 }
 
 .soft-button {
-    background: var(--white);
-    color: var(--text);
     border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-main);
 }
 
 .soft-button:hover {
-    background: var(--blue-light);
-    color: var(--blue);
-    border-color: var(--blue);
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
-.round-button {
-    box-shadow: var(--shadow);
+.primary-button svg,
+.soft-button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
+/* 6. BARRE D'OUTILS */
 .toolbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-
-    margin: 0 10px 23px;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 10px 22px;
 }
 
 .toolbar-left,
@@ -315,180 +277,162 @@ a {
 }
 
 .period-select {
+    min-width: 135px;
     outline: none;
-    min-width: 140px;
 }
 
-
-/* ==========================================
-   6. STATISTICS CARDS
-========================================== */
-
+/* 7. CARTES STATISTIQUES */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-
-    margin-bottom: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 20px;
 }
 
 .stat-card {
-    min-height: 112px;
-    padding: 18px;
-
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-
-    box-shadow: var(--shadow);
-
+    min-height: 108px;
+    padding: 15px 17px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 21px;
+    box-shadow: var(--shadow);
 }
 
 .stat-icon {
-    min-width: 65px;
-    height: 65px;
-
-    background: var(--blue-light);
-    color: var(--blue);
-
-    border-radius: 13px;
-
+    min-width: 70px;
+    height: 70px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.stat-icon svg {
+    width: 33px;
+    height: 33px;
+    stroke: var(--primary);
+    stroke-width: 2;
 }
 
 .stat-info {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-
-    min-width: 0;
+    gap: 7px;
 }
 
 .stat-info span {
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 13px;
     font-weight: 600;
 }
 
 .stat-info strong {
-    color: var(--text);
+    color: var(--text-main);
     font-size: 27px;
+    line-height: 1;
     font-weight: 800;
 }
 
 .growth {
     margin-left: auto;
-
     padding: 7px 9px;
-
-    background: var(--blue-light);
-    color: var(--blue);
-
-    border-radius: 20px;
-
-    font-size: 12px;
-    font-weight: 700;
-
     display: inline-flex;
     align-items: center;
     gap: 4px;
-
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
+.growth svg {
+    width: 15px;
+    height: 15px;
+}
 
-/* ==========================================
-   7. CHARTS
-========================================== */
-
+/* 8. GRAPHIQUES */
 .charts-grid {
     display: grid;
     grid-template-columns: 1.25fr .95fr;
     gap: 18px;
-
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .panel {
-    background: var(--white);
+    padding: 19px;
+    background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 16px;
-
-    padding: 22px;
-
+    border-radius: 22px;
     box-shadow: var(--shadow);
 }
 
 .chart-panel {
-    min-height: 280px;
+    min-height: 265px;
 }
 
 .panel-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 17px;
 }
 
 .panel-heading h2 {
     display: flex;
     align-items: center;
-    gap: 10px;
-
+    gap: 9px;
+    color: var(--text-main);
     font-size: 17px;
     font-weight: 700;
-    color: var(--text);
 }
 
 .panel-heading h2 svg {
     width: 23px;
     height: 23px;
-    color: var(--blue);
-    stroke: var(--blue);
+    color: var(--primary);
+    stroke: var(--primary);
 }
 
 .chart-period {
+    padding: 7px 11px;
     display: inline-flex;
     align-items: center;
     gap: 7px;
-
     border: 1px solid var(--border);
     border-radius: 9px;
-
-    padding: 8px 12px;
-
+    color: var(--text-main);
     font-size: 12px;
     font-weight: 600;
-    color: var(--text);
 }
 
 .chart-wrap {
-    width: 100%;
-    height: 190px;
     position: relative;
+    width: 100%;
+    height: 185px;
 }
 
 .services-chart-content {
+    min-height: 185px;
     display: flex;
-    justify-content: space-around;
     align-items: center;
-    gap: 20px;
-
-    min-height: 190px;
+    justify-content: space-around;
+    gap: 14px;
 }
 
 .donut-wrap {
-    width: 175px;
-    height: 175px;
-
     position: relative;
+    width: 180px;
+    height: 180px;
     flex-shrink: 0;
 }
 
@@ -500,48 +444,44 @@ a {
 .donut-center {
     position: absolute;
     inset: 0;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     pointer-events: none;
 }
 
 .donut-center strong {
-    font-size: 26px;
+    color: var(--text-main);
+    font-size: 25px;
     font-weight: 800;
-    color: var(--text);
 }
 
 .donut-center span {
+    color: var(--text-muted);
     font-size: 13px;
-    color: var(--muted);
 }
 
 .chart-legend {
+    min-width: 0;
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 15px;
-
-    flex: 1;
-    min-width: 0;
 }
 
 .legend-item {
     display: grid;
     grid-template-columns: 12px 1fr auto;
     align-items: center;
-    gap: 9px;
-
+    gap: 8px;
+    color: var(--text-main);
     font-size: 12px;
-    color: var(--text);
 }
 
 .legend-item strong {
+    color: var(--text-main);
     font-size: 13px;
-    color: var(--text);
 }
 
 .legend-dot {
@@ -556,11 +496,7 @@ a {
 .dot-4 { background: #9DBDF5; }
 .dot-5 { background: #C4D7FA; }
 
-
-/* ==========================================
-   8. BOTTOM SECTION
-========================================== */
-
+/* 9. SECTION INFÉRIEURE */
 .bottom-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -571,21 +507,21 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-
-    color: var(--blue);
-    font-size: 13px;
+    color: var(--primary);
+    font-size: 12px;
     font-weight: 700;
 }
 
 .see-all:hover {
-    color: var(--blue-dark);
+    color: var(--primary-dark);
 }
 
+.see-all svg {
+    width: 16px;
+    height: 16px;
+}
 
-/* ==========================================
-   9. USERS TABLE
-========================================== */
-
+/* 10. TABLEAU DES UTILISATEURS */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -594,32 +530,27 @@ a {
 .users-table {
     width: 100%;
     min-width: 500px;
-
     border-collapse: collapse;
     text-align: left;
-
-    background: var(--white);
+    background: var(--card-bg);
 }
 
 .users-table thead {
-    background: var(--background);
+    background: var(--page-bg);
 }
 
 .users-table th {
-    padding: 13px 12px;
-
-    color: var(--muted);
+    padding: 11px 12px;
+    color: var(--text-muted);
     font-size: 12px;
     font-weight: 700;
 }
 
 .users-table td {
-    padding: 12px;
-
-    color: var(--text);
-    font-size: 13px;
-
+    padding: 9px 12px;
     border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    font-size: 12px;
 }
 
 .user-cell {
@@ -629,69 +560,57 @@ a {
 }
 
 .person-avatar {
-    width: 36px;
-    height: 36px;
-
-    border-radius: 50%;
-
-    background: var(--blue-light);
-    color: var(--blue);
-
+    width: 35px;
+    height: 35px;
     display: flex;
     align-items: center;
     justify-content: center;
-
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
     font-size: 12px;
     font-weight: 700;
 }
 
 .role-badge,
 .status-badge {
+    padding: 6px 11px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    padding: 6px 11px;
     border-radius: 20px;
-
     font-size: 11px;
     font-weight: 700;
 }
 
 .doctor,
 .patient {
-    background: var(--blue-light);
-    color: var(--blue);
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .secretary {
     background: #EEF2F7;
-    color: var(--text);
+    color: var(--text-main);
 }
 
 .status-badge {
-    background: var(--green-bg);
-    color: var(--green);
+    background: var(--success-bg);
+    color: var(--success);
 }
 
-
-/* ==========================================
-   10. RECENT ACTIVITIES
-========================================== */
-
+/* 11. ACTIVITÉS RÉCENTES */
 .activity-list {
     display: flex;
     flex-direction: column;
 }
 
 .activity-item {
-    min-height: 55px;
-
+    min-height: 47px;
     display: grid;
-    grid-template-columns: 40px 1fr auto;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 10px;
-
+    gap: 9px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -700,23 +619,26 @@ a {
 }
 
 .activity-icon {
-    width: 35px;
-    height: 35px;
-
-    background: var(--blue-light);
-    color: var(--blue);
-
-    border-radius: 50%;
-
+    width: 34px;
+    height: 34px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.activity-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke: var(--primary);
 }
 
 .activity-item p {
+    color: var(--text-main);
     font-size: 12px;
-    line-height: 1.5;
-    color: var(--text);
+    line-height: 1.4;
 }
 
 .activity-item p strong {
@@ -724,65 +646,12 @@ a {
 }
 
 .activity-item time {
-    font-size: 11px;
-    color: var(--muted);
+    color: var(--text-muted);
+    font-size: 10px;
     white-space: nowrap;
 }
 
-
-/* ==========================================
-   11. ICONS
-========================================== */
-
-.brand-icon svg {
-    width: 27px;
-    height: 27px;
-    stroke: #FFFFFF;
-    stroke-width: 2;
-}
-
-.icon-button svg,
-.round-button svg {
-    width: 21px;
-    height: 21px;
-    stroke: var(--text);
-}
-
-.primary-button svg,
-.soft-button svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-.stat-icon svg {
-    width: 32px;
-    height: 32px;
-    stroke: var(--blue);
-    stroke-width: 2;
-}
-
-.growth svg {
-    width: 15px;
-    height: 15px;
-}
-
-.activity-icon svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--blue);
-}
-
-.see-all svg {
-    width: 16px;
-    height: 16px;
-}
-
-
-/* ==========================================
-   12. COMPACT LAYOUT
-========================================== */
-
+/* 12. MODE COMPACT */
 .admin-page.compact-layout .panel,
 .admin-page.compact-layout .stat-card {
     padding: 13px;
@@ -794,57 +663,25 @@ a {
     gap: 12px;
 }
 
-
-/* ==========================================
-   13. REMOVE ALL CARD ANIMATIONS
-========================================== */
-
-.admin-page,
-.topbar,
-.page-heading,
-.toolbar,
-.stat-card,
-.panel,
-.stat-icon,
-.activity-item,
-.activity-icon,
-button,
-a {
-    animation: none !important;
-    transition: none !important;
+.admin-page.compact-layout .stat-info strong {
+    font-size: 23px;
 }
 
-.stat-card:hover,
-.panel:hover,
-.stat-icon:hover,
-.activity-item:hover,
-button:hover {
-    transform: none !important;
-}
-
-
-/* ==========================================
-   14. FOCUS
-========================================== */
-
+/* 13. ACCESSIBILITÉ */
 button:focus:not(:focus-visible) {
     outline: none;
 }
 
 button:focus-visible,
 select:focus-visible,
+input:focus-visible,
 a:focus-visible {
     outline: 3px solid rgba(37, 99, 235, 0.3);
     outline-offset: 3px;
 }
 
-
-/* ==========================================
-   15. RESPONSIVE TABLET
-========================================== */
-
+/* 14. RESPONSIVE - TABLETTE */
 @media (max-width: 1100px) {
-
     .admin-page {
         padding: 22px 3%;
     }
@@ -861,7 +698,7 @@ a:focus-visible {
     }
 
     .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .charts-grid,
@@ -870,13 +707,8 @@ a:focus-visible {
     }
 }
 
-
-/* ==========================================
-   16. RESPONSIVE MOBILE
-========================================== */
-
+/* 15. RESPONSIVE - MOBILE */
 @media (max-width: 650px) {
-
     .admin-page {
         padding: 12px;
     }
@@ -895,6 +727,7 @@ a:focus-visible {
     }
 
     .icon-button,
+    .round-button,
     .avatar {
         width: 38px;
         height: 38px;
@@ -929,8 +762,8 @@ a:focus-visible {
 
     .toolbar {
         margin: 0 0 18px;
-        flex-direction: column;
         align-items: stretch;
+        flex-direction: column;
     }
 
     .toolbar-left,
@@ -949,7 +782,7 @@ a:focus-visible {
     }
 
     .stat-card {
-        min-height: 95px;
+        min-height: 90px;
     }
 
     .charts-grid,
@@ -958,7 +791,7 @@ a:focus-visible {
     }
 
     .panel {
-        padding: 16px;
+        padding: 15px;
     }
 
     .panel-heading h2 {
@@ -983,7 +816,7 @@ a:focus-visible {
     }
 
     .activity-item {
-        grid-template-columns: 35px 1fr;
+        grid-template-columns: 34px minmax(0, 1fr);
         padding: 8px 0;
     }
 
@@ -992,7 +825,32 @@ a:focus-visible {
     }
 }
 
+/* 16. PETITS ÉCRANS */
+@media (max-width: 400px) {
+    .admin-page {
+        padding: 9px;
+    }
 
-/* ==========================================
-   END SMARTCLINIC360 CSS
-========================================== */
+    .brand {
+        font-size: 15px;
+    }
+
+    .nav-link {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+
+    .stat-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        min-width: 55px;
+        height: 55px;
+    }
+
+    .stat-info strong {
+        font-size: 23px;
+    }
+}

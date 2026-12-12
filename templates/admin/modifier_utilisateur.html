@@ -1,0 +1,211 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="edit-user-page">
+
+    <div class="edit-header">
+        <a href="{{ url_for('admin.utilisateurs') }}" class="back-link">
+            ← Retour aux utilisateurs
+        </a>
+
+        <h1>Modifier un utilisateur</h1>
+        <p>Modifiez les informations du compte utilisateur.</p>
+    </div>
+
+    <div class="edit-card">
+
+        {% if erreur %}
+            <div class="error-message">{{ erreur }}</div>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Prénom *</label>
+                    <input type="text" name="prenom"
+                           value="{{ utilisateur.get('prenom', '') }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" name="nom"
+                           value="{{ utilisateur.get('nom', '') }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email"
+                           value="{{ utilisateur.get('email', '') }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="text" name="telephone"
+                           value="{{ utilisateur.get('telephone', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Rôle *</label>
+                    <select name="role" required>
+                        <option value="patient" {% if utilisateur.get('role') == 'patient' %}selected{% endif %}>Patient</option>
+                        <option value="medecin" {% if utilisateur.get('role') == 'medecin' %}selected{% endif %}>Médecin</option>
+                        <option value="secretaire" {% if utilisateur.get('role') == 'secretaire' %}selected{% endif %}>Secrétaire</option>
+                        <option value="admin" {% if utilisateur.get('role') == 'admin' %}selected{% endif %}>Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nouveau mot de passe</label>
+                    <input type="password" name="password"
+                           placeholder="Laisser vide pour conserver l'ancien">
+                    <small>Minimum 8 caractères si vous souhaitez le changer.</small>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('admin.utilisateurs') }}" class="cancel-btn">
+                    Annuler
+                </a>
+
+                <button type="submit" class="save-btn">
+                    Enregistrer les modifications
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<style>
+.edit-user-page {
+    min-height: 100vh;
+    padding: 35px 20px;
+    background: #F5F7FA;
+    color: #172B4D;
+    font-family: Arial, sans-serif;
+}
+
+.edit-header, .edit-card {
+    max-width: 800px;
+    margin: auto;
+}
+
+.back-link {
+    color: #2563EB;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.edit-header h1 {
+    font-size: 25px;
+    margin: 20px 0 7px;
+}
+
+.edit-header p {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.edit-card {
+    background: white;
+    border: 1px solid #E8EDF3;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select {
+    height: 40px;
+    padding: 0 11px;
+    border: 1px solid #DCE3EC;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: #2563EB;
+}
+
+.form-group small {
+    font-size: 11px;
+    color: #718096;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-btn, .save-btn {
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    color: #172B4D;
+    background: #F1F4F8;
+}
+
+.save-btn {
+    border: none;
+    color: white;
+    background: #2563EB;
+}
+
+.error-message {
+    background: #FEE2E2;
+    color: #B91C1C;
+    padding: 11px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-card {
+        padding: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,630 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="users-page">
+
+    <!-- BARRE DE NAVIGATION -->
+    <nav class="users-navbar">
+
+        <a href="{{ url_for('admin.dashboard') }}" class="users-brand">
+            <span class="brand-icon">
+                <i data-lucide="heart-pulse"></i>
+            </span>
+            <span>SmartClinic<span class="brand-blue">360</span></span>
+        </a>
+
+        <div class="users-nav-links">
+            <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin.utilisateurs') }}" class="active">Utilisateurs</a>
+            <a href="#">Services</a>
+            <a href="#">Planning</a>
+            <a href="#">Rapports</a>
+        </div>
+
+        <div class="users-nav-actions">
+
+            <button type="button" title="Paramètres">
+                <i data-lucide="settings"></i>
+            </button>
+
+            <button type="button" title="Notifications" class="notification-btn">
+                <i data-lucide="bell"></i>
+            </button>
+
+            <div class="admin-avatar">A</div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- EN-TETE -->
+    <header class="users-header">
+
+        <div>
+            <h1>Gestion des utilisateurs</h1>
+            <p>Gérez les comptes et les accès de la clinique.</p>
+        </div>
+
+        <a href="{{ url_for('admin.ajouter_utilisateur') }}"
+           class="add-user-btn">
+
+            <i data-lucide="plus"></i>
+            Ajouter un utilisateur
+
+        </a>
+
+    </header>
+
+
+    <!-- BARRE DES FILTRES -->
+    <section class="users-toolbar">
+
+        <div class="toolbar-left">
+
+            <button type="button"
+                    class="toolbar-pill"
+                    id="filterInfoBtn">
+
+                <i data-lucide="list-filter"></i>
+                Filtrer
+
+            </button>
+
+
+            <!-- FILTRE PAR ROLE -->
+            <form method="GET"
+                  action="{{ url_for('admin.utilisateurs') }}"
+                  class="toolbar-select-form">
+
+                <input type="hidden"
+                       name="statut"
+                       value="{{ statut_selectionne }}">
+
+                <input type="hidden"
+                       name="recherche"
+                       value="{{ recherche }}">
+
+                <input type="hidden"
+                       name="page"
+                       value="1">
+
+                <label class="toolbar-pill">
+
+                    <i data-lucide="user-round"></i>
+
+                    <select name="role"
+                            aria-label="Filtrer par rôle"
+                            onchange="this.form.submit()">
+
+                        <option value=""
+                            {% if not role_selectionne %}selected{% endif %}>
+                            Rôle
+                        </option>
+
+                        <option value="medecin"
+                            {% if role_selectionne == 'medecin' %}selected{% endif %}>
+                            Médecin
+                        </option>
+
+                        <option value="secretaire"
+                            {% if role_selectionne == 'secretaire' %}selected{% endif %}>
+                            Secrétaire
+                        </option>
+
+                        <option value="patient"
+                            {% if role_selectionne == 'patient' %}selected{% endif %}>
+                            Patient
+                        </option>
+
+                        <option value="admin"
+                            {% if role_selectionne == 'admin' %}selected{% endif %}>
+                            Admin
+                        </option>
+
+                    </select>
+
+                    <i data-lucide="chevron-down"></i>
+
+                </label>
+
+            </form>
+
+
+            <!-- FILTRE PAR STATUT -->
+            <form method="GET"
+                  action="{{ url_for('admin.utilisateurs') }}"
+                  class="toolbar-select-form">
+
+                <input type="hidden"
+                       name="role"
+                       value="{{ role_selectionne }}">
+
+                <input type="hidden"
+                       name="recherche"
+                       value="{{ recherche }}">
+
+                <input type="hidden"
+                       name="page"
+                       value="1">
+
+                <label class="toolbar-pill">
+
+                    <i data-lucide="circle-check"></i>
+
+                    <select name="statut"
+                            aria-label="Filtrer par statut"
+                            onchange="this.form.submit()">
+
+                        <option value=""
+                            {% if not statut_selectionne %}selected{% endif %}>
+                            Statut
+                        </option>
+
+                        <option value="actif"
+                            {% if statut_selectionne == 'actif' %}selected{% endif %}>
+                            Actif
+                        </option>
+
+                        <option value="inactif"
+                            {% if statut_selectionne == 'inactif' %}selected{% endif %}>
+                            Inactif
+                        </option>
+
+                    </select>
+
+                    <i data-lucide="chevron-down"></i>
+
+                </label>
+
+            </form>
+
+
+            <!-- EXPORTATION -->
+            <button type="button"
+                    class="toolbar-pill"
+                    id="exportUsersBtn">
+
+                <i data-lucide="download"></i>
+                Exporter
+
+            </button>
+
+        </div>
+
+
+        <!-- RECHERCHE -->
+        <form method="GET"
+              action="{{ url_for('admin.utilisateurs') }}"
+              class="users-search-form">
+
+            <input type="hidden"
+                   name="role"
+                   value="{{ role_selectionne }}">
+
+            <input type="hidden"
+                   name="statut"
+                   value="{{ statut_selectionne }}">
+
+            <input type="hidden"
+                   name="page"
+                   value="1">
+
+            <i data-lucide="search"></i>
+
+            <input type="search"
+                   name="recherche"
+                   value="{{ recherche }}"
+                   placeholder="Rechercher un utilisateur...">
+
+            <button type="submit">
+                Rechercher
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="users-content">
+
+
+        <!-- LISTE DES ROLES -->
+        <aside class="roles-card">
+
+            <h2>Rôles</h2>
+
+            <a href="{{ url_for('admin.utilisateurs') }}"
+               class="role-link {% if not role_selectionne %}selected{% endif %}">
+
+                <i data-lucide="users"></i>
+                <span>Tous les utilisateurs</span>
+                <strong>{{ total_tous }}</strong>
+
+            </a>
+
+
+            <a href="{{ url_for('admin.utilisateurs', role='medecin') }}"
+               class="role-link {% if role_selectionne == 'medecin' %}selected{% endif %}">
+
+                <i data-lucide="stethoscope"></i>
+                <span>Médecins</span>
+                <strong>{{ total_medecins }}</strong>
+
+            </a>
+
+
+            <a href="{{ url_for('admin.utilisateurs', role='secretaire') }}"
+               class="role-link {% if role_selectionne == 'secretaire' %}selected{% endif %}">
+
+                <i data-lucide="calendar-days"></i>
+                <span>Secrétaires</span>
+                <strong>{{ total_secretaires }}</strong>
+
+            </a>
+
+
+            <a href="{{ url_for('admin.utilisateurs', role='patient') }}"
+               class="role-link {% if role_selectionne == 'patient' %}selected{% endif %}">
+
+                <i data-lucide="users-round"></i>
+                <span>Patients</span>
+                <strong>{{ total_patients }}</strong>
+
+            </a>
+
+        </aside>
+
+
+        <!-- TABLEAU DES UTILISATEURS -->
+        <section class="users-table-card">
+
+            <div class="table-scroll">
+
+                <table class="users-table" id="usersTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th class="check-column">
+                                <input type="checkbox"
+                                       id="selectAllUsers"
+                                       aria-label="Sélectionner tous">
+                            </th>
+
+                            <th>Utilisateur</th>
+                            <th>Rôle</th>
+                            <th>Téléphone</th>
+                            <th>Date d'ajout</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for utilisateur in utilisateurs %}
+
+                        <tr>
+
+                            <!-- SELECTION -->
+                            <td class="check-column">
+
+                                <input type="checkbox"
+                                       class="user-checkbox"
+                                       aria-label="Sélectionner cet utilisateur">
+
+                            </td>
+
+
+                            <!-- INFORMATIONS UTILISATEUR -->
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="user-avatar">
+                                        {{ utilisateur.get('prenom', 'U')[:1]|upper }}
+                                    </div>
+
+                                    <div class="user-details">
+
+                                        <strong>
+                                            {{ utilisateur.nom_complet }}
+                                        </strong>
+
+                                        <span>
+                                            {{ utilisateur.get('email', 'Non disponible') }}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- ROLE -->
+                            <td>
+
+                                {% set role = utilisateur.get('role', '') %}
+
+                                <span class="role-badge role-{{ role }}">
+
+                                    {% if role == 'medecin' %}
+                                        Médecin
+
+                                    {% elif role == 'secretaire' %}
+                                        Secrétaire
+
+                                    {% elif role == 'patient' %}
+                                        Patient
+
+                                    {% elif role == 'admin' %}
+                                        Admin
+
+                                    {% else %}
+                                        {{ role }}
+
+                                    {% endif %}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- TELEPHONE -->
+                            <td class="phone-cell">
+
+                                <i data-lucide="phone"></i>
+
+                                {{ utilisateur.get('telephone') or 'Non disponible' }}
+
+                            </td>
+
+
+                            <!-- DATE D'AJOUT -->
+                            <td>
+                                {{ utilisateur.date_affichage }}
+                            </td>
+
+
+                            <!-- STATUT -->
+                            <td>
+
+                                {% if utilisateur.get('actif', False) %}
+
+                                    <span class="status-badge active">
+                                        Actif
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge inactive">
+                                        Inactif
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACTIONS -->
+                            <td class="action-cell">
+
+
+                                <!-- VOIR LES DETAILS -->
+                                <a href="{{ url_for(
+                                    'admin.details_utilisateur',
+                                    user_id=utilisateur._id
+                                ) }}"
+                                   class="action-btn"
+                                   title="Voir détails">
+
+                                    <i data-lucide="eye"></i>
+
+                                </a>
+
+
+                                <!-- MODIFIER -->
+                                <a href="{{ url_for(
+                                    'admin.modifier_utilisateur',
+                                    user_id=utilisateur._id
+                                ) }}"
+                                   class="action-btn edit-btn"
+                                   title="Modifier">
+
+                                    <i data-lucide="square-pen"></i>
+
+                                </a>
+
+
+                                <!-- ACTIVER OU DESACTIVER -->
+                                <form method="POST"
+                                      class="status-form"
+                                      action="{{ url_for(
+                                          'admin.changer_statut_utilisateur',
+                                          user_id=utilisateur._id
+                                      ) }}">
+
+                                    <button type="submit"
+                                            class="action-btn"
+                                            title="{% if utilisateur.get('actif', False) %}Désactiver{% else %}Activer{% endif %}">
+
+                                        {% if utilisateur.get('actif', False) %}
+
+                                            <i data-lucide="user-x"></i>
+
+                                        {% else %}
+
+                                            <i data-lucide="user-check"></i>
+
+                                        {% endif %}
+
+                                    </button>
+
+                                </form>
+
+
+                                <!-- SUPPRIMER -->
+                                <form method="POST"
+                                      class="delete-form"
+                                      action="{{ url_for(
+                                          'admin.supprimer_utilisateur',
+                                          user_id=utilisateur._id
+                                      ) }}">
+
+                                    <button type="submit"
+                                            class="action-btn delete-btn"
+                                            title="Supprimer">
+
+                                        <i data-lucide="trash-2"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <!-- AUCUN RESULTAT -->
+                        <tr>
+
+                            <td colspan="7" class="empty-state">
+
+                                <i data-lucide="users"></i>
+
+                                <strong>
+                                    Aucun utilisateur trouvé
+                                </strong>
+
+                                <span>
+                                    Aucun résultat ne correspond à votre recherche.
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="pagination-area">
+
+                <p>
+                    Affichage de
+                    <strong>{{ debut_affichage }}</strong>
+                    à
+                    <strong>{{ fin_affichage }}</strong>
+                    sur
+                    <strong>{{ total_utilisateurs }}</strong>
+                    utilisateurs
+                </p>
+
+
+                {% if total_pages > 1 %}
+
+                <div class="pagination">
+
+
+                    <!-- PAGE PRECEDENTE -->
+                    {% if page > 1 %}
+
+                    <a class="page-btn"
+                       href="{{ url_for(
+                           'admin.utilisateurs',
+                           page=page-1,
+                           recherche=recherche,
+                           role=role_selectionne,
+                           statut=statut_selectionne
+                       ) }}">
+
+                        <i data-lucide="chevron-left"></i>
+
+                    </a>
+
+                    {% endif %}
+
+
+                    <!-- NUMEROS DES PAGES -->
+                    {% for numero in numeros_pages %}
+
+                    <a class="page-btn {% if numero == page %}current{% endif %}"
+                       href="{{ url_for(
+                           'admin.utilisateurs',
+                           page=numero,
+                           recherche=recherche,
+                           role=role_selectionne,
+                           statut=statut_selectionne
+                       ) }}">
+
+                        {{ numero }}
+
+                    </a>
+
+                    {% endfor %}
+
+
+                    <!-- PAGE SUIVANTE -->
+                    {% if page < total_pages %}
+
+                    <a class="page-btn"
+                       href="{{ url_for(
+                           'admin.utilisateurs',
+                           page=page+1,
+                           recherche=recherche,
+                           role=role_selectionne,
+                           statut=statut_selectionne
+                       ) }}">
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- INITIALISATION DES ICONES -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+    }
+
+});
+</script>
+
+
+<!-- JAVASCRIPT DES UTILISATEURS -->
+<script src="{{ url_for('static', filename='js/admin_users.js') }}"></script>
+
+{% endblock %}
